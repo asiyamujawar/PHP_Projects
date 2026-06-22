@@ -1,0 +1,134 @@
+
+Event Management System - Setup Guide
+======================================
+
+Prerequisites:
+1. XAMPP (or any Apache + MySQL + PHP environment)
+2. Web browser
+
+=====================================================================
+STEP 1 — Start XAMPP
+=====================================================================
+- Open XAMPP Control Panel
+- Click "Start" next to Apache
+- Click "Start" next to MySQL
+- Both status lights should turn green before continuing
+
+=====================================================================
+STEP 2 — Import the Database  [database.sql]
+=====================================================================
+- Open: http://localhost/phpmyadmin
+- Click "New" in the left sidebar
+- Name the database:  event_management
+- Click "Create"
+- Click on "event_management" in the left sidebar
+- Click the "Import" tab at the top
+- Click "Choose File" → select  database.sql  from this project folder
+- Click "Go"
+- You should see a success message
+- This creates two tables:
+    • events    — stores event title, date, location, description
+    • attendees — stores user accounts linked to events
+
+=====================================================================
+STEP 3 — Verify Database Config  [config/db.php]
+=====================================================================
+- Open  config/db.php  and confirm these values match your setup:
+    $host     = "localhost";
+    $username = "root";
+    $password = "";              ← empty by default in XAMPP
+    $database = "event_management";
+- If your MySQL has a password, update $password accordingly
+
+=====================================================================
+STEP 4 — Place Files in the Correct Folder
+=====================================================================
+- Copy this entire project folder into XAMPP's web root:
+    Windows:  C:\xampp\htdocs\event-management\
+    Mac/Linux: /opt/lampp/htdocs/event-management/
+- The folder structure should look like:
+    event-management/
+    ├── index.php
+    ├── database.sql
+    ├── config/db.php
+    ├── auth/login.php
+    ├── auth/register.php
+    ├── auth/logout.php
+    ├── admin/dashboard.php
+    ├── admin/manage_events.php
+    ├── admin/manage_attendees.php
+    ├── admin/edit_event.php
+    ├── admin/edit_attendee.php
+    ├── admin/delete_event.php
+    ├── admin/delete_attendee.php
+    ├── attendee/dashboard.php
+    ├── api/  (all API endpoints)
+    └── css/style.css
+
+=====================================================================
+STEP 5 — Open the Application
+=====================================================================
+- Go to: http://localhost/event-management/
+- You should see the Event Management System homepage with Login and Register buttons
+
+=====================================================================
+STEP 6 — Login / Register
+=====================================================================
+
+  Default Admin Account (seeded from database.sql):
+    Email:    admin@example.com
+    Password: password
+
+  To register a new attendee:
+    1. Click "Register" on the homepage
+    2. Fill in Full Name, Email, Password (and optionally pick an Event)
+    3. Click "Register" — you will be automatically redirected to the Login page
+    4. Enter your email and password and click "Login"
+    5. You will be taken to the Attendee Dashboard
+
+  ⚠ NOTE: After registering, do NOT click Register again on the same page.
+           Always go to the Login page to sign in (you are redirected there automatically).
+
+=====================================================================
+STEP 7 — File Reference
+=====================================================================
+
+  index.php                   → Homepage with Login / Register links
+  auth/register.php           → New attendee registration form
+  auth/login.php              → Login form (works for both admin and attendee)
+  auth/logout.php             → Destroys session and redirects to login
+
+  admin/dashboard.php         → Admin home — links to Manage Events / Attendees
+  admin/manage_events.php     → List, add events (title, date, location, description)
+  admin/edit_event.php        → Edit an existing event
+  admin/delete_event.php      → Delete an event
+  admin/manage_attendees.php  → List, add attendees; assign them to events
+  admin/edit_attendee.php     → Edit an existing attendee
+  admin/delete_attendee.php   → Delete an attendee
+
+  attendee/dashboard.php      → Attendee home — shows their details and registered event
+
+  api/login.php               → JSON API: login
+  api/register.php            → JSON API: register attendee
+  api/get_events.php          → JSON API: list all events (public)
+  api/get_attendees.php       → JSON API: list all attendees (admin only)
+  api/create_event.php        → JSON API: create event (admin only)
+  api/create_attendee.php     → JSON API: create attendee (admin only)
+  api/update_event.php        → JSON API: update event (admin only)
+  api/update_attendee.php     → JSON API: update attendee (admin only)
+  api/delete_event.php        → JSON API: delete event (admin only)
+  api/delete_attendee.php     → JSON API: delete attendee (admin only)
+
+  config/db.php               → Database connection settings
+  database.sql                → Full DB schema + seed data
+  css/style.css               → Shared stylesheet
+
+=====================================================================
+Troubleshooting
+=====================================================================
+- "Wrong password" after registering → make sure you are logging in on
+  the Login page, not re-submitting the Register form
+- Database connection error → check MySQL is running and config/db.php credentials are correct
+- 404 Not Found → check Apache is running and the folder is inside htdocs
+- Blank page → enable PHP error display or check the Apache error log
+

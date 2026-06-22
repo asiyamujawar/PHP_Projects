@@ -1,0 +1,142 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: white;
+    border: 1px solid #ccc;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 5px;
+}
+
+h3 {
+    font-size: 16px;
+    margin: 15px 0 8px 0;
+}
+
+button {
+    padding: 7px 16px;
+    margin: 5px;
+    border: 1px solid #555;
+    background: #eee;
+    color: #333;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ddd;
+}
+
+button.danger {
+    background: #ffcccc;
+    border-color: #cc0000;
+    color: #cc0000;
+}
+
+form {
+    margin: 10px 0;
+    max-width: 400px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 6px 8px;
+    margin: 4px 0 12px 0;
+    border: 1px solid #aaa;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+label {
+    font-size: 14px;
+    font-weight: bold;
+    display: block;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background: #e0e0e0;
+    font-weight: bold;
+}
+
+tr:nth-child(even) {
+    background: #f9f9f9;
+}
+
+a {
+    color: #0000cc;
+    text-decoration: underline;
+    font-size: 14px;
+    margin-right: 8px;
+}
+
+a.danger {
+    color: #cc0000;
+}
+
+.alert {
+    padding: 8px 12px;
+    margin: 10px 0;
+    border: 1px solid #aaa;
+    font-size: 14px;
+    max-width: 400px;
+}
+
+.alert.success {
+    background: #ddffdd;
+    border-color: #009900;
+    color: #006600;
+}
+
+.alert.error {
+    background: #ffdddd;
+    border-color: #cc0000;
+    color: #cc0000;
+}
+
+.card {
+    border: 1px solid #ccc;
+    padding: 12px;
+    margin: 10px 0;
+    background: #fafafa;
+    max-width: 500px;
+}
+
+.card p {
+    margin: 6px 0;
+    font-size: 14px;
+}
+
+p {
+    font-size: 14px;
+    margin: 8px 0;
+}

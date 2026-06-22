@@ -1,0 +1,50 @@
+
+Employee Management System - Setup Guide
+========================================
+
+Prerequisites:
+1. XAMPP (or any Apache + MySQL + PHP environment)
+2. Web browser
+
+Steps to Run:
+-------------
+
+1. Start XAMPP:
+   - Open XAMPP Control Panel
+   - Start Apache (click "Start" button)
+   - Start MySQL (click "Start" button)
+
+2. Set Up the Database:
+   - Open your browser and go to http://localhost/phpmyadmin
+   - Create a new database named `employee_management`
+   - Click on the newly created `employee_management` database
+   - Click "Import" tab
+   - Click "Choose File" and select the `database.sql` file from this project
+   - Click "Go" to import
+
+3. Verify Configuration:
+   - Check `config/db.php` to ensure database credentials are correct
+   - Default XAMPP credentials: host=localhost, username=root, password=(empty), dbname=employee_management
+
+4. Access the Application:
+   - Open your browser and go to: http://localhost/employee-management/
+   - You'll see the Employee Management System homepage
+
+5. Login:
+   - To login as Admin:
+     Email: admin@example.com
+     Password: password
+   - Or register a new employee account!
+
+Features:
+---------
+- Admin can manage employees and departments
+- Employees can view their own details
+- Add, edit, delete employees
+- Add, edit, delete departments
+- Assign employees to departments
+
+Troubleshooting:
+----------------
+- If you see a database connection error, check if MySQL is running
+- If you see "404 Not Found", make sure Apache is running and files are in the correct folder
